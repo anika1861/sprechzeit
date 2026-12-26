@@ -1,0 +1,6 @@
+{
+  "name": "sprechzeit",
+  "private": true,
+  "scripts": {"build": "python3 build.py"},
+  "devDependencies": {"@fontsource/fira-sans": "^6", "@fontsource/fira-sans-extra-condensed": "^6", "qrcode-generator": "^2"}
+}
