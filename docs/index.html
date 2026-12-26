@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Тренажёр разговорного немецкого: диалоги с ИИ, разбор ошибок, карточки.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f5f66">
+<meta name="theme-color" content="#ffd45c">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Sprechzeit</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1b1e);--ink:light-dark(#12343b,#e6f0f0);--mute:light-dark(#4c6469,#9fb5b7);--line:light-dark(#d2dfe0,#2b4044);--soft:light-dark(#edf4f4,#17292d);--main:light-dark(#0f6a70,#17757b);--onmain:#fff;--mainink:light-dark(#0b5f65,#86d3d4);--leaf:light-dark(#fff,#13262a);--field:light-dark(#0f5f66,#0c464c);--onfield:light-dark(#fff,#eef7f7);--cta:light-dark(#ffc27a,#f5b56a);--oncta:#12343b;--num:light-dark(#0f5f66,#ffc27a);--pen:light-dark(#4a3d9e,#c0b9ff);--penbg:light-dark(#ecebfa,#2b2a52);--ok:var(--pen)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151a30);--ink:light-dark(#28305c,#eef0fa);--mute:light-dark(#5b6181,#adb2cf);--line:light-dark(#dedfea,#343b5c);--soft:light-dark(#f4f4fa,#20274a);--main:light-dark(#3d4a94,#5f6dc6);--onmain:#fff;--mainink:light-dark(#39458c,#ffd668);--leaf:light-dark(#fff,#1d2443);--field:light-dark(#ffd45c,#2d3768);--onfield:light-dark(#28305c,#eef0fa);--cta:light-dark(#3d4a94,#ffd45c);--oncta:light-dark(#fff,#28305c);--num:light-dark(#3d4a94,#ffd45c);--pen:light-dark(#0b625a,#8bdccf);--penbg:light-dark(#e0f3ef,#14403c);--ok:var(--pen)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
@@ -22,7 +22,7 @@ button{min-height:44px;padding:9px 16px;border:1.5px solid var(--ink);border-rad
 button.go{background:var(--main);border-color:var(--main);color:var(--onmain)}button.txt{border-color:transparent;color:var(--mainink);padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-textarea{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);resize:vertical;color:var(--pen)}
+textarea{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);resize:vertical;color:var(--pen)}::placeholder{color:var(--mute);opacity:1}
 a{color:var(--mainink)}[hidden]{display:none!important}
 .wrap{max-width:700px;margin:0 auto;padding:20px 16px;display:grid;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mute{color:var(--mute)}.small{font-size:14px}.stackd{display:grid;gap:10px}
@@ -58,7 +58,7 @@ nav button[aria-current=page]{color:var(--mainink);font-weight:600;box-shadow:in
 .days{list-style:none;margin:0;padding:0;display:grid}
 .days li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
 .days b{font:700 30px/1 "Fira Sans Extra Condensed",sans-serif}.days .now b{color:var(--mainink)}.days .off{color:var(--mute)}
-.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--main)}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--mainink)}
 .log{display:grid;gap:12px}
 .b{max-width:88%;padding:10px 14px;border-radius:12px;background:var(--soft);justify-self:start;overflow-wrap:anywhere;font-size:17px}
 .b.u{justify-self:end;background:var(--penbg);color:var(--pen)}
@@ -98,7 +98,7 @@ nav{padding-inline:max(24px,calc(50vw - 590px))}
 .wrap.pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:32px 48px}.pg>.full{grid-column:1/-1}
 #toast{bottom:24px}.field>div{max-width:1032px}.sup{gap:8px}.sup button{min-height:36px;padding:5px 11px;font-size:14px}.leaf .num{font-size:170px}.field{padding-block:18px 24px}
 }
-.sup button{font-size:15px;min-height:40px;padding:6px 12px;border-color:var(--line);color:var(--pen)}
+.sup button{font-size:15px;min-height:40px;padding:6px 12px;border-color:var(--mute);color:var(--pen)}
 </style>
 <div id="toast" role="status" hidden></div>
 <script src="qrcode.js"></script>
