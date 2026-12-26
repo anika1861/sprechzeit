@@ -19,11 +19,11 @@ h=h.replace('<meta charset="utf-8">','''<meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Тренажёр разговорного немецкого: диалоги с ИИ, разбор ошибок, карточки.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#0f5f66">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">''')
 assert '<script>' not in h
 open(D+'index.html','w').write(h)
-json.dump({"name":"Sprechzeit","short_name":"Sprechzeit","description":"Тренажёр разговорного немецкого","lang":"ru","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#c8102e","theme_color":"#c8102e","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+json.dump({"name":"Sprechzeit","short_name":"Sprechzeit","description":"Тренажёр разговорного немецкого","lang":"ru","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#0f5f66","theme_color":"#0f5f66","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 files=sorted(os.path.relpath(f,D) for f in glob.glob(D+'**/*',recursive=True) if os.path.isfile(f))
 v=hashlib.sha256(b''.join(open(D+f,'rb').read() for f in files)).hexdigest()[:10]
 shell=['./']+[f for f in files if f!='index.html']

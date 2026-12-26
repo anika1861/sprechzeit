@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Sprechzeit: неделя немецкого</title>
-<meta name="claude:search" content="Тренажёр разговорного немецкого на одну неделю, уровень B1–B2. Навык недели: изменить договорённость. Диалоги с ИИ, разбор ошибок с намёками, карточки с интервальным повторением, «Я хотел сказать», диагностика в первый и седьмой день, экспорт в JSON. Выглядит как отрывной календарь: красное поле, белый лист с крупной датой.">
+<meta name="claude:search" content="Тренажёр разговорного немецкого на одну неделю, уровень B1–B2. Навык недели: изменить договорённость. Диалоги с ИИ, разбор ошибок с намёками, карточки с интервальным повторением, «Я хотел сказать», диагностика в первый и седьмой день, экспорт в JSON. Выглядит как отрывной календарь: тёмно-бирюзовое поле, белый лист с крупной датой.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Sans+Extra+Condensed:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171314);--ink:light-dark(#191516,#f4eeee);--mute:light-dark(#5f585a,#b5a9ab);--line:light-dark(#dcd7d8,#3d3436);--soft:light-dark(#f2f0f1,#241e20);--red:light-dark(#c8102e,#a81a31);--redink:light-dark(#b50d28,#ff8b98);--leaf:light-dark(#fff,#262021);--pen:light-dark(#1b4c9c,#9cbcff);--penbg:light-dark(#e6edf9,#1f2b44);--ok:light-dark(#1b4c9c,#9cbcff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1b1e);--ink:light-dark(#12343b,#e6f0f0);--mute:light-dark(#4c6469,#9fb5b7);--line:light-dark(#d2dfe0,#2b4044);--soft:light-dark(#edf4f4,#17292d);--main:light-dark(#0f6a70,#17757b);--onmain:#fff;--mainink:light-dark(#0b5f65,#86d3d4);--leaf:light-dark(#fff,#13262a);--field:light-dark(#0f5f66,#0c464c);--onfield:light-dark(#fff,#eef7f7);--cta:light-dark(#ffc27a,#f5b56a);--oncta:#12343b;--num:light-dark(#0f5f66,#ffc27a);--pen:light-dark(#4a3d9e,#c0b9ff);--penbg:light-dark(#ecebfa,#2b2a52);--ok:var(--pen)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
@@ -15,11 +15,11 @@ h1,h2,h3{font-family:"Fira Sans Extra Condensed","Arial Narrow",sans-serif;font-
 h1{font-size:34px}h2{font-size:28px}h3{font-size:21px}p{margin:0}
 button,textarea,input{font:inherit;color:inherit}
 button{min-height:44px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;cursor:pointer;font-weight:500;line-height:1.25}
-button.go{background:var(--red);border-color:var(--red);color:#fff}button.txt{border-color:transparent;color:var(--redink);padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+button.go{background:var(--main);border-color:var(--main);color:var(--onmain)}button.txt{border-color:transparent;color:var(--mainink);padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 textarea{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);resize:vertical;color:var(--pen)}
-a{color:var(--redink)}[hidden]{display:none!important}
+a{color:var(--mainink)}[hidden]{display:none!important}
 .wrap{max-width:700px;margin:0 auto;padding:20px 16px;display:grid;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mute{color:var(--mute)}.small{font-size:14px}.stackd{display:grid;gap:10px}
 .err{border-left:0;background:var(--soft);padding:12px 14px;border-radius:6px}
@@ -30,17 +30,17 @@ a{color:var(--redink)}[hidden]{display:none!important}
 <style>
 nav{position:fixed;inset:auto 0 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line)}
 nav button{border:0;border-radius:0;font-size:13px;padding:8px 2px;min-height:56px;color:var(--mute)}
-nav button[aria-current=page]{color:var(--redink);font-weight:600;box-shadow:inset 0 3px 0 var(--red)}
-@media(min-width:900px){nav{position:sticky;inset:0 0 auto 0;border-top:0;border-bottom:1px solid var(--line);display:flex;justify-content:center}nav button{font-size:16px;padding-inline:20px}nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--red)}body{padding-bottom:0}}
-.field{background:var(--red);padding:22px 16px 26px}
-.field>div{max-width:940px;margin:0 auto;display:grid;gap:20px;color:#fff}
+nav button[aria-current=page]{color:var(--mainink);font-weight:600;box-shadow:inset 0 3px 0 var(--main)}
+@media(min-width:900px){nav{position:sticky;inset:0 0 auto 0;border-top:0;border-bottom:1px solid var(--line);display:flex;justify-content:center}nav button{font-size:16px;padding-inline:20px}nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--main)}body{padding-bottom:0}}
+.field{background:var(--field);padding:22px 16px 26px}
+.field>div{max-width:940px;margin:0 auto;display:grid;gap:20px;color:var(--onfield)}
 .leaf{background:var(--leaf);color:var(--ink);border-radius:3px;text-align:center;padding:26px 16px 16px;position:relative;box-shadow:0 5px 0 rgb(0 0 0/.16)}
-.leaf::before{content:"";position:absolute;inset:9px 14px auto;height:8px;background:radial-gradient(circle at 50% 50%,var(--red) 3.4px,transparent 3.8px) 0 0/22px 8px round no-repeat}
-.leaf .mon{font:600 20px/1.1 "Fira Sans Extra Condensed",sans-serif;color:var(--redink)}
-.leaf .num{font:700 clamp(130px,42vw,210px)/.84 "Fira Sans Extra Condensed",sans-serif;padding:10px 0 12px;font-variant-numeric:lining-nums}
+.leaf::before{content:"";position:absolute;inset:9px 14px auto;height:8px;background:radial-gradient(circle at 50% 50%,var(--field) 3.4px,transparent 3.8px) 0 0/22px 8px round no-repeat}
+.leaf .mon{font:600 20px/1.1 "Fira Sans Extra Condensed",sans-serif;color:var(--mainink)}
+.leaf .num{font:700 clamp(130px,42vw,210px)/.84 "Fira Sans Extra Condensed",sans-serif;padding:10px 0 12px;font-variant-numeric:lining-nums;color:var(--num)}
 .leaf .wd{font:500 24px/1.1 "Fira Sans Extra Condensed",sans-serif}
 .today{display:grid;gap:12px;align-content:center}.today h1{font-size:36px}
-.field button{border-color:#fff;color:#fff}.field button.go{background:#fff;color:#a30b23}
+.field button{border-color:var(--onfield);color:var(--onfield)}.field button.go{background:var(--cta);border-color:var(--cta);color:var(--oncta)}.field :focus-visible{outline-color:var(--onfield)}
 @media(min-width:760px){.field>div{grid-template-columns:300px minmax(0,1fr);gap:36px;padding-block:14px}}
 </style>
 <nav id="nav" aria-label="Разделы"></nav>
@@ -53,31 +53,31 @@ nav button[aria-current=page]{color:var(--redink);font-weight:600;box-shadow:ins
 <style>
 .days{list-style:none;margin:0;padding:0;display:grid}
 .days li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
-.days b{font:700 30px/1 "Fira Sans Extra Condensed",sans-serif}.days .now b{color:var(--redink)}.days .off{color:var(--mute)}
-.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--red)}
+.days b{font:700 30px/1 "Fira Sans Extra Condensed",sans-serif}.days .now b{color:var(--mainink)}.days .off{color:var(--mute)}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--main)}
 .log{display:grid;gap:12px}
 .b{max-width:88%;padding:10px 14px;border-radius:12px;background:var(--soft);justify-self:start;overflow-wrap:anywhere;font-size:17px}
 .b.u{justify-self:end;background:var(--penbg);color:var(--pen)}
 .b .row{gap:14px}.b button.txt{min-height:40px;font-size:15px}
 .say{display:grid;gap:8px}.say .row>button{flex:0 0 auto}
-button.mic[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button.mic[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--onmain)}
 .box{background:var(--soft);border-radius:8px;padding:14px;display:grid;gap:10px}
 .pen{color:var(--pen);font-size:18px}.big{font:600 25px/1.2 "Fira Sans Extra Condensed",sans-serif}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rate button{padding-inline:6px}
 ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 ul.ck li{display:grid;grid-template-columns:24px minmax(0,1fr)}.mk{font-weight:600}#tform,#asm{scroll-margin-bottom:76px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;align-items:center}.bar i{display:block;height:12px;background:var(--red);border-radius:2px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three b{display:block;font:700 46px/1 "Fira Sans Extra Condensed",sans-serif;color:var(--redink)}
-label.pick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}label.pick input{width:22px;height:22px;margin:2px 0;accent-color:var(--red)}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";width:1.2em;color:var(--redink);font-weight:600}details[open]>summary::before{content:"−"}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;align-items:center}.bar i{display:block;height:12px;background:var(--main);border-radius:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three b{display:block;font:700 46px/1 "Fira Sans Extra Condensed",sans-serif;color:var(--mainink)}
+label.pick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}label.pick input{width:22px;height:22px;margin:2px 0;accent-color:var(--main)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";width:1.2em;color:var(--mainink);font-weight:600}details[open]>summary::before{content:"−"}
 #toast{position:fixed;left:16px;right:16px;bottom:72px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#toast button{border-color:transparent;text-decoration:underline;color:inherit;min-height:40px;padding:4px}
 .dk{display:none}.say .row>.hang{flex:1 0 100%;text-align:left}.brand{display:none}
 .side,.conv,.errs{display:grid;gap:18px}
 .wrap input:not([type=checkbox]):not([type=radio]),.wrap select{width:100%;font-size:16px;min-height:46px;padding:9px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink)}
 @media(min-width:1000px){
 .mb{display:none!important}.dk{display:grid}p.dk{display:block}
-.brand{display:block;margin-right:auto;font:700 25px/57px "Fira Sans Extra Condensed",sans-serif;color:var(--redink)}
+.brand{display:block;margin-right:auto;font:700 25px/57px "Fira Sans Extra Condensed",sans-serif;color:var(--mainink)}
 nav{padding-inline:max(24px,calc(50vw - 590px))}
 .wrap{padding:28px 24px}
 .wrap.tk{max-width:1228px;grid-template-columns:320px minmax(0,1fr);gap:16px 40px;align-items:start;align-content:start;padding-block:18px}
@@ -398,7 +398,7 @@ function markUsed(u){(Array.isArray(u)?u:[]).forEach(id=>{const k=mem.cards[id];
 async function after(){const c=C(),T=c.talks.repeat;if(T.msgs.filter(m=>m.r==='u').length<1){c.after={none:true};save('main');return render()}busy=true;revErr='';render();
  try{const er=(c.review&&c.review.errors)||[];const r=await J(`Проверь повторный разговор русскоязычного ученика немецкого.\nЦели: ${T.sc.goal.map((g,i)=>i+1+') '+g).join(' ')}\nОшибки прошлого раза: ${er.map((e,i)=>i+': «'+e.said+'» → «'+e.fixed+'»').join('; ')||'не было'}\nКонструкции из карточек: ${Object.values(mem.cards).map(k=>k.id+'='+k.core).join('; ')}\n${DATA}\nОтветь только JSON: {"goals":[true,true,false],"again":[номера прошлых ошибок, которые ученик снова допустил],"better":"что стало лучше или что тренировать дальше, одно-два предложения по-русски","used":["id карточек, чьи конструкции ученик сам верно употребил"],"konj2":"used|avoided|no_context"}\nkonj2: употребил ли он сам Konjunktiv II прошедшего времени, обошёл там, где он был бы естественным, или повода не было.\n\nРАЗГОВОР:\n${script(T)}`);
  c.after={goals:Array.isArray(r.goals)?r.goals.map(x=>x===true):[],again:(Array.isArray(r.again)?r.again:[]).map(Number).filter(n=>er[n]),note:S(r.better),konj2:S(r.konj2)};markUsed(r.used)}catch(e){revErr=why(e)}busy=false;save('main');render()}
-const goalsHTML=(T,g)=>`<ul class="plain ck">${T.sc.goal.map((x,i)=>`<li><span class="mk" style="color:var(${g[i]?'--ok':'--redink'})">${g[i]?'✓':'–'}</span><span>${esc(x)}${g[i]?'':' <span class="mute small">(не вышло)</span>'}</span></li>`).join('')}</ul>`;
+const goalsHTML=(T,g)=>`<ul class="plain ck">${T.sc.goal.map((x,i)=>`<li><span class="mk" style="color:var(${g[i]?'--ok':'--mute'})">${g[i]?'✓':'–'}</span><span>${esc(x)}${g[i]?'':' <span class="mute small">(не вышло)</span>'}</span></li>`).join('')}</ul>`;
 function errHTML(e,i){return `<div class="box"><p class="pen" lang="de">${esc(e.said)}</p>${e.lv===0?`<p>${esc(e.hint||'Что здесь не так?')}</p>`:''}${e.lv===1?`<p>${esc(e.rule||e.hint)}</p>`:''}
  ${e.lv<2?`${ta('fix'+i,'Скажи правильно')}<div class="row">${mic('fix'+i)}<button class="go" data-a="fix" data-i="${i}"${busy?' disabled':''}>Проверить</button><button class="txt" data-a="giveup" data-i="${i}">${e.lv?'Показать ответ':'Ещё намёк'}</button></div>${e.msg?`<p class="small">${esc(e.msg)}</p>`:''}`
  :`<p class="big" lang="de">${esc(e.res==='self'&&e.mine?e.mine:e.fixed)}</p><p>${e.res==='self'?'Исправил сам. ':''}${esc(e.rule)}</p><div class="row">${canSay()?`<button data-a="hear" data-t="${esc(e.fixed)}">Послушать</button>`:''}${e.card?'<span class="mute">В карточках</span>':e.skip?'<span class="mute">Отмечено как спорное</span>':`<button class="go" data-a="ecard" data-i="${i}">В карточки</button><button data-a="eskip" data-i="${i}">Спорно, не сохранять</button>`}</div>`}</div>`}
